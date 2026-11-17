@@ -2,7 +2,7 @@
 @import "./theme/dark.css";
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
     --breakpoint-*: initial;
@@ -18,7 +18,9 @@
     --container-md: 40rem;    /* 640px  */
     --container-lg: 64rem;    /* 1024px */
     --container-xl: 90rem;    /* 1440px */
+}
 
+@theme inline {
     --color-md-primary: var(--md-sys-color-primary);
     --color-md-on-primary: var(--md-sys-color-on-primary);
     --color-md-primary-container: var(--md-sys-color-primary-container);

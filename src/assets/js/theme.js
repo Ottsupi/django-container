@@ -1,75 +1,112 @@
+const allowedThemes = ["light", "dark"];
+const darkMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
 /**
- * Theme handler for Tailwind that adds "dark" to <html>.
- * Switches between system theme and the opposite theme.
+ * Resolves a stored theme preference into a concrete class name ("light" or "dark").
+ */
+function resolveTheme(theme, isSystemDark) {
+    if (theme === "system") {
+        return isSystemDark ? "dark" : "light";
+    }
+    if (allowedThemes.includes(theme)) {
+        return theme;
+    }
+    return null;
+}
+
+/**
+ * Applies only the target theme class to <html> without wiping other classes.
+ */
+function applyThemeClass(resolvedTheme) {
+    document.documentElement.classList.remove(...allowedThemes);
+    if (resolvedTheme) {
+        document.documentElement.classList.add(resolvedTheme);
+    }
+}
+
+// Immediately set the theme before first paint (Anti-FOUC)
+(function () {
+    const stored = localStorage.getItem("theme") || "system";
+    const resolved = resolveTheme(stored, darkMediaQuery.matches);
+
+    if (resolved) {
+        applyThemeClass(resolved);
+    } else {
+        localStorage.removeItem("theme");
+        applyThemeClass(resolveTheme("system", darkMediaQuery.matches));
+    }
+})();
+
+/**
+ * Theme handler for Tailwind + Alpine.js. Applies the theme name to <head> as a class.
  *
  * ## Usage
- *
- * Invoke the toggleTheme() method
- * ```
- * <button x-data @click="$store.theme.toggleTheme()">
- *   Click me
- * </button>
+ * Toggle between light and dark (automatically snapping to "system" when matching OS):
+ * ```html
+ * <button x-data @click="$store.theme.toggleTheme()">Toggle</button>
  * ```
  *
- * Check current theme to display appropriate icon
- * ```
- * <template x-if="$store.theme.current === 'dark'">
- *   ...
- * </template>
+ * Check the resolved theme for icons (handles "system" automatically):
+ * ```html
+ * <template x-if="$store.theme.effectiveTheme === 'dark'">...</template>
  * ```
  */
 document.addEventListener("alpine:init", () => {
-    console.log("Initializing Alpine theme store");
     Alpine.store("theme", {
         current: localStorage.getItem("theme") || "system",
-        isSystemDark: window.matchMedia("(prefers-color-scheme: dark)").matches,
+        isSystemDark: darkMediaQuery.matches,
+        allowedThemes,
+
+        get effectiveTheme() {
+            return (
+                resolveTheme(this.current, this.isSystemDark) ||
+                (this.isSystemDark ? "dark" : "light")
+            );
+        },
 
         init() {
-            const mediaQuery = window.matchMedia(
-                "(prefers-color-scheme: dark)",
-            );
-            mediaQuery.addEventListener("change", (e) => {
-                this.isSystemDark = e.matches;
-                if (this.current === "system") this.apply();
+            // React live when the OS switches between light and dark mode
+            darkMediaQuery.addEventListener("change", (event) => {
+                this.isSystemDark = event.matches;
+                if (this.current === "system") {
+                    this.apply();
+                }
             });
-            this.apply();
         },
 
         apply() {
-            const isDark =
-                this.current === "dark" ||
-                (this.current === "system" && this.isSystemDark);
-            document.documentElement.classList.toggle("dark", isDark);
+            const resolved = resolveTheme(this.current, this.isSystemDark);
+
+            if (resolved) {
+                applyThemeClass(resolved);
+            } else {
+                // Recover cleanly if localStorage was tampered with
+                localStorage.removeItem("theme");
+                this.current = "system";
+                applyThemeClass(this.effectiveTheme);
+            }
         },
 
         set(newTheme) {
+            if (
+                newTheme !== "system" &&
+                !this.allowedThemes.includes(newTheme)
+            ) {
+                return;
+            }
             this.current = newTheme;
             localStorage.setItem("theme", newTheme);
             this.apply();
         },
 
+        // Switches between system and the opposite theme
         toggleTheme() {
-            if (this.current === "light") {
-                this.isSystemDark
-                    ? this.set("system")
-                    : this.set("dark");
-            } else if (this.current === "dark") {
-                this.isSystemDark
-                    ? this.set("light")
-                    : this.set("system");
-            } else {
-                const isCurrentlyDark =
-                    document.documentElement.classList.contains("dark");
-                if (!isCurrentlyDark) {
-                    this.isSystemDark
-                        ? this.set("system")
-                        : this.set("dark");
-                } else {
-                    this.isSystemDark
-                        ? this.set("light")
-                        : this.set("system");
-                }
-            }
+            const target = this.effectiveTheme === "dark" ? "light" : "dark";
+            const matchesSystem =
+                (target === "dark" && this.isSystemDark) ||
+                (target === "light" && !this.isSystemDark);
+
+            this.set(matchesSystem ? "system" : target);
         },
     });
 });

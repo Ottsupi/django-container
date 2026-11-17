@@ -43,14 +43,47 @@
           <c-button icon hover="surface-variant">
             <c-icon.bell />
           </c-button>
-          <div class="flex flex-row items-center gap-1">
-            <div class="flex flex-col items-end">
-              <span class="hidden md:block">Ottsupi.dev</span>
-              <span class="hidden md:block text-sm text-md-on-surface-variant -mt-1">Software Developer</span>
+          <div x-data="{ open: false }" class="relative inline-block text-left">
+            <c-button @click="open = true"
+                      size="none"
+                      hover="surface-variant"
+                      class="flex flex-row items-center gap-1 p-1 ps-2">
+              <div class="flex flex-col items-end">
+                <span class="hidden md:block font-bold">Ottsupi.dev</span>
+                <span class="hidden md:block text-sm -mt-1">Software Developer</span>
+              </div>
+              <img src="{% static "images/profile_picture.png" %}"
+                   alt=""
+                   class="size-10 rounded-lg">
+            </c-button>
+            <div x-show="open"
+                 @click.outside="open = false"
+                 x-transition:enter="transition ease-out duration-150"
+                 x-transition:enter-start="opacity-0 scale-95"
+                 x-transition:enter-end="opacity-100 scale-100"
+                 x-transition:leave="transition ease-in duration-100"
+                 x-transition:leave-start="opacity-100 scale-100"
+                 x-transition:leave-end="opacity-0 scale-95"
+                 x-cloak
+                 class="absolute right-0 z-50 origin-top-right min-w-64 flex flex-col p-1 gap-1 bg-md-surface border border-md-outline shadow rounded">
+              <div class="flex sm:hidden">
+                <div class="p-3 mb-1">
+                  <p class="font-bold">Ottsupi.dev</p>
+                  <p>Software Developer</p>
+                </div>
+                <div class="w-full border-b border-md-outline-variant px-4"></div>
+              </div>
+              <c-button>
+                Profile
+              </c-button>
+              <c-button>
+                Settings
+              </c-button>
+              <div class="w-full border-b border-md-outline-variant px-4"></div>
+              <c-button hover="error-container">
+                Logout
+              </c-button>
             </div>
-            <img src="{% static "images/profile_picture.png" %}"
-                 alt=""
-                 class="size-10 rounded-xl">
           </div>
         </div>
       </div>

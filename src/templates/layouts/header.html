@@ -5,48 +5,48 @@
 {% endblock page_title %}
 {% block layout %}
   <div x-data="{sidebarOpen: false}">
-    <header class="w-full border-b border-md-surface-variant bg-md-surface-container transition-colors">
-      <div class="mx-auto max-w-xl flex flex-row justify-between items-center px-2 py-2">
+    <header class="w-full bg-md-surface-container transition-colors">
+      <div class="mx-auto max-w-xl flex flex-row justify-between items-center p-2">
         <div class="flex flex-row items-center">
-          <c-button icon type="button" class="flex lg:hidden" @click="sidebarOpen = true">
+          <c-button icon type="button" hover="primary" class="flex lg:hidden" @click="sidebarOpen = true">
             <c-icon.left-panel />
           </c-button>
-          <div class="block lg:hidden border-s-2 border-md-surface-variant h-8 mx-1 transition-colors"></div>
+          <div class="block lg:hidden border-s border-md-outline-variant h-10 mx-1 transition-colors"></div>
           <div class="flex flex-row items-center">
             <c-logo />
             <c-logo-label class="hidden md:block" />
           </div>
-          <div class="hidden lg:flex border-s-2 border-md-surface-variant h-8 ms-4 me-3 transition-colors"></div>
+          <div class="hidden lg:flex border-s-2 border-md-outline-variant h-10 ms-4 me-2 transition-colors"></div>
           <nav class="hidden lg:flex flex-row gap-1">
-            <c-button>
+            <c-button hover="primary">
               <c-icon.dashboard />
               Dashboard
             </c-button>
-            <c-button>
+            <c-button hover="primary">
               <c-icon.users />
               Members
             </c-button>
-            <c-button>
+            <c-button hover="primary">
               <c-icon.wrench />
               Services
             </c-button>
-            <c-button>
+            <c-button hover="primary">
               <c-icon.chart />
               Reports
             </c-button>
           </nav>
         </div>
         <div class="flex flex-row items-center gap-1">
-          <c-theme.button>
+          <c-theme.button hover="primary">
             <c-theme.icon />
           </c-theme.button>
-          <c-button icon hover="surface-variant">
+          <c-button icon hover="primary">
             <c-icon.bell />
           </c-button>
           <div x-data="{ open: false }" class="relative inline-block text-left">
             <c-button @click="open = true"
                       size="none"
-                      hover="surface-variant"
+                      hover="primary"
                       class="flex flex-row items-center gap-1 p-1 ps-2">
               <div class="flex flex-col items-end">
                 <span class="hidden md:block font-bold">Ottsupi.dev</span>
@@ -54,7 +54,7 @@
               </div>
               <img src="{% static "images/profile_picture.png" %}"
                    alt=""
-                   class="size-10 rounded-lg">
+                   class="size-10 rounded">
             </c-button>
             <div x-show="open"
                  @click.outside="open = false"
@@ -71,16 +71,19 @@
                   <p class="font-bold">Ottsupi.dev</p>
                   <p>Software Developer</p>
                 </div>
-                <div class="w-full border-b border-md-outline-variant px-4"></div>
+                <div class="w-full border-b border-md-outline-variant"></div>
               </div>
               <c-button>
+                <c-icon.user />
                 Profile
               </c-button>
               <c-button>
+                <c-icon.settings />
                 Settings
               </c-button>
-              <div class="w-full border-b border-md-outline-variant px-4"></div>
-              <c-button hover="error-container">
+              <div class="w-full border-b border-md-outline-variant"></div>
+              <c-button hover="error">
+                <c-icon.logout />
                 Logout
               </c-button>
             </div>
@@ -101,11 +104,11 @@
            x-transition:leave="transition ease-in duration-200"
            x-transition:leave-start="translate-x-0"
            x-transition:leave-end="-translate-x-full"
-           class="h-dvh w-64 md:w-xs fixed inset-0 z-50 flex flex-col bg-md-surface text-md-on-surface shadow-xl">
+           class="h-dvh w-64 md:w-xs fixed inset-0 z-50 flex flex-col bg-md-surface text-md-on-surface shadow">
       <!-- Sidebar Header & Close Button -->
       <div class="flex flex-row items-center p-4">
         <c-logo />
-        <c-logo-label class="text-md-on-surface" />
+        <c-logo-label />
         <c-button icon
                   type="button"
                   hover="surface-variant"
@@ -115,23 +118,23 @@
         </c-button>
       </div>
       <div class="w-full px-4 mb-4">
-        <div class="block lg:hidden border-b-2 border-md-surface-variant w-full transition-colors"></div>
+        <div class="block lg:hidden border-b border-md-outline-variant w-full transition-colors"></div>
       </div>
       <!-- Navigation Links -->
       <nav class="flex flex-col">
-        <c-button hover="surface-container" rounded="none" class="ps-4">
+        <c-button hover="surface-container" rounded="none" class="ps-6 py-4">
           <c-icon.dashboard />
           Dashboard
         </c-button>
-        <c-button hover="surface-container" rounded="none" class="ps-4">
+        <c-button hover="surface-container" rounded="none" class="ps-6 py-4">
           <c-icon.users />
           Members
         </c-button>
-        <c-button hover="surface-container" rounded="none" class="ps-4">
+        <c-button hover="surface-container" rounded="none" class="ps-6 py-4">
           <c-icon.wrench />
           Services
         </c-button>
-        <c-button hover="surface-container" rounded="none" class="ps-4">
+        <c-button hover="surface-container" rounded="none" class="ps-6 py-4">
           <c-icon.chart />
           Reports
         </c-button>

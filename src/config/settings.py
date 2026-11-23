@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "django_cotton",
     # Local apps
     "apps.app",
+    "apps.attendance",
 ]
 
 if DEBUG:

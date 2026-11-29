@@ -8,6 +8,8 @@ extend-exclude = [
     'asgi.py'
 ]
 
+[lint.per-file-ignores]
+'**/settings.py' = ['E501']
 
 [lint]
 # Read more here https://docs.astral.sh/ruff/rules/

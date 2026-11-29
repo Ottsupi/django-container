@@ -2,7 +2,7 @@ line-length = 120
 target-version = 'py312'
 
 extend-exclude = [
-    'migrations/*',
+    '*/migrations/*',
     'manage.py',
     'wsgi.py',
     'asgi.py'

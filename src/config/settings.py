@@ -53,7 +53,7 @@ INSTALLED_APPS = [
     "allauth.account",
     "django_cotton",
     # Local apps
-    "apps.app",
+    "apps.main",
     "apps.attendance",
 ]
 

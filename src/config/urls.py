@@ -25,7 +25,7 @@ from django.urls import URLPattern, URLResolver, include, path
 urlpatterns: list[URLPattern | URLResolver] = [
     path("admin/", admin.site.urls),
     path("accounts/", include("allauth.urls")),
-    path("", include("apps.app.urls")),
+    path("", include("apps.main.urls")),
     path("attendance/", include("apps.attendance.urls")),
 ]
 

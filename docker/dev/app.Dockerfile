@@ -6,7 +6,8 @@ ARG DEV_CONTAINER_GID
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     USER_HOME="/home/dev" \
-    APP_HOME="/home/dev/code"
+    APP_HOME="/home/dev/code" \
+    PATH="/home/dev/.local/bin:${PATH}"
 
 # Setup system dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \

@@ -13,6 +13,9 @@
             }
         ]
     },
+    "python.analysis.typeCheckingMode": "strict",
+    "python.analysis.diagnosticsSource": "Pylance + Pyrefly",
+    "ruff.importStrategy": "fromEnvironment",
     "[django-html]": {
         "editor.defaultFormatter": "monosans.djlint",
         "editor.quickSuggestions": {
@@ -47,7 +50,6 @@
         "jinja-html": "html"
     },
     "cSpell.words": [],
-    "python.analysis.typeCheckingMode": "standard",
     "djangoCotton.templatePaths": [
         "templates/cotton",
         "src/templates/cotton"

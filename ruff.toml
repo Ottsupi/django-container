@@ -1,5 +1,5 @@
 line-length = 120
-target-version = 'py312'
+target-version = 'py314'
 
 extend-exclude = [
     '*/migrations/*',
@@ -30,7 +30,7 @@ select = [
     'FBT',          # flake8-boolean-trap
     'B',            # flake8-bugbear
     'A',            # flake8-builtins
-    'COM',          # flake8-comma
+   #'COM',          # flake8-comma
     'C4',           # flake8-comprehensions
     'DTZ',          # flake8-datetimez
     'DJ',           # flake8-django
@@ -63,12 +63,14 @@ ignore = [
     'D105',
     'D106',
     'D107',
+    'D203',         # Conflicts with D211 (enabled by default)
     'D212',         # ignore multiline summary not at first line
     'D400',         # ignore first line must end in period
     'D401',         # ignore imperative mood
     'D415',         # ignore first line must end in punctuation
     'E402',         # ignore module imports not at top of file
     'TD003',        # ignore missing todo issue link
+    'COM812',       # Conflicts with ruff format
 ]
 unfixable = [
     'F401',         # unused imports

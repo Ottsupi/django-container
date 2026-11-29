@@ -9,6 +9,7 @@
         "ms-python.vscode-pylance",
         "ms-python.debugpy",
         "ms-python.vscode-python-envs",
+        "meta.pyrefly",
         // django
         "batisteo.vscode-django",
         // formatting
@@ -23,6 +24,7 @@
         "adrianwilczynski.alpine-js-intellisense",
         "pcbowers.alpine-intellisense",
         "twentyforty.django-cotton",
+        "tamasfe.even-better-toml",
         // visuals
         "aaron-bond.better-comments",
     ],

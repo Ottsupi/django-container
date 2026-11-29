@@ -11,7 +11,7 @@ def index(request: HttpRequest):
 
     message = "Attendance index"
     if request.user.is_authenticated:
-        message = f"Hello {request.user.username}!"
+        message = f"Hello {request.user.get_username()}!"
 
     context = {
         "message": message,

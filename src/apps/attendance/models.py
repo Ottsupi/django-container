@@ -1,3 +1,108 @@
 from django.db import models
+from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
-# Create your models here.
+from apps.app.models import BaseModel
+
+
+class Organization(BaseModel):
+    display_name = models.CharField(_("display name"), max_length=128)
+
+    class Meta(BaseModel.Meta):
+        verbose_name = _("organization")
+        verbose_name_plural = _("organizations")
+
+    def __str__(self):
+        return self.display_name
+
+    def get_absolute_url(self):
+        return reverse("organization_detail", kwargs={"pk": self.pk})
+
+
+class OrgUnit(BaseModel):
+    display_name = models.CharField(_("display name"), max_length=128)
+    location = models.TextField(_("location"))
+
+    class Meta(BaseModel.Meta):
+        verbose_name = _("org unit")
+        verbose_name_plural = _("org units")
+
+    def __str__(self):
+        return self.display_name
+
+    def get_absolute_url(self):
+        return reverse("org_unit_detail", kwargs={"pk": self.pk})
+
+
+class Session(BaseModel):
+    date = models.DateField(_("date"), auto_now=False, auto_now_add=False)
+    org_unit = models.ForeignKey(
+        "attendance.OrgUnit",
+        verbose_name=_("org unit"),
+        related_name="sessions",
+        on_delete=models.CASCADE,
+    )
+
+    class Meta(BaseModel.Meta):
+        verbose_name = _("session")
+        verbose_name_plural = _("sessions")
+
+    def __str__(self):
+        return f"{self.date.isoformat()} {self.org_unit.display_name}"
+
+    def get_absolute_url(self):
+        return reverse("session_detail", kwargs={"pk": self.pk})
+
+
+class Member(BaseModel):
+    display_name = models.CharField(_("display name"), max_length=64, blank=True)
+    first_name = models.CharField(_("first name"), max_length=64)
+    middle_name = models.CharField(_("middle name"), max_length=64)
+    last_name = models.CharField(_("last name"), max_length=64)
+    address = models.TextField(_("address"))
+    contact_number = models.CharField(_("contact number"), max_length=64)
+    email = models.EmailField(_("email"), max_length=254, blank=True)
+    active_org_unit = models.ForeignKey(
+        "attendance.OrgUnit",
+        verbose_name=_("active org unit"),
+        related_name="members",
+        on_delete=models.PROTECT,
+    )
+
+    class Meta(BaseModel.Meta):
+        verbose_name = _("member")
+        verbose_name_plural = _("members")
+
+    def __str__(self):
+        if self.display_name:
+            return self.display_name
+        return f"{self.first_name} {self.last_name}"
+
+    def get_absolute_url(self):
+        return reverse("member_detail", kwargs={"pk": self.pk})
+
+
+class Attendance(BaseModel):
+    is_present = models.BooleanField(_("is present"))
+    member = models.ForeignKey(
+        "attendance.Member",
+        verbose_name=_("member"),
+        related_name="attendance",
+        on_delete=models.CASCADE,
+    )
+    session = models.ForeignKey(
+        "attendance.Session",
+        verbose_name=_(""),
+        related_name="attendance",
+        on_delete=models.CASCADE,
+    )
+
+    class Meta(BaseModel.Meta):
+        verbose_name = _("attendance")
+        verbose_name_plural = _("attendances")
+
+    def __str__(self):
+        return f"{self.session} - {self.member} - {self.is_present}"
+
+    def get_absolute_url(self):
+        return reverse("attendance_detail", kwargs={"pk": self.pk})

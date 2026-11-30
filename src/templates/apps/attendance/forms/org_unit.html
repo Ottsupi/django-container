@@ -1,0 +1,55 @@
+{% extends "layouts/header.html" %}
+{% block page_title %}
+  Organization Unit | Attendance
+{% endblock page_title %}
+{% block content %}
+  <div class="grow w-full max-w-md mx-auto px-3 flex flex-col justify-center">
+    <div class="flex flex-col gap-2">
+      <div class="text-2xl font-bold">Organization Unit</div>
+      <div class="text-md-on-surface-variant">Please provide the details of the new Organization Unit.</div>
+    </div>
+    <div class="my-4"></div>
+    <form method="post" class="flex flex-col gap-4">
+      {% csrf_token %}
+      <c-input.text label="Display Name"
+                    id="{{ form.display_name.id_for_label }}"
+                    name="{{ form.display_name.html_name }}"
+                    placeholder="Bagumbong">
+        {% if form.display_name.errors %}
+          <c-slot name="error">
+            {% for error in form.display_name.errors %}
+              {{ error }}
+            {% endfor %}
+          </c-slot>
+        {% endif %}
+      </c-input.text>
+      <c-input.text label="Contact Person" placeholder="Member">
+      </c-input.text>
+      <c-input.textarea label="Location"
+                        id="{{ form.location.id_for_label }}"
+                        name="{{ form.location.html_name }}"
+                        placeholder="Caloocan">
+        {% if form.display_name.errors %}
+          <c-slot name="error">
+            {% for error in form.display_name.errors %}
+              {{ error }}
+            {% endfor %}
+          </c-slot>
+        {% endif %}
+      </c-input.textarea>
+      <div class="my-1"></div>
+      <div class="flex flex-row gap-2">
+        <c-button type="submit" bg="primary" hover="none" class="text-center">
+          Create Org Unit
+        </c-button>
+        <c-button href="{% url "attendance:index" %}"
+                  bg="surface-container"
+                  hover="none"
+                  class="text-center">
+          Cancel
+        </c-button>
+      </div>
+    </form>
+    <div class="my-8"></div>
+  </div>
+{% endblock content %}

@@ -60,7 +60,7 @@ class Member(BaseModel):
     middle_name = models.CharField(_("middle name"), max_length=64, blank=True)
     last_name = models.CharField(_("last name"), max_length=64)
     address = models.TextField(_("address"), blank=True)
-    contact_number = models.CharField(_("contact number"), max_length=64)
+    contact_number = models.CharField(_("contact number"), max_length=64, blank=True)
     email = models.EmailField(_("email"), max_length=254, blank=True)
     active_org_unit = models.ForeignKey(
         "attendance.OrgUnit",

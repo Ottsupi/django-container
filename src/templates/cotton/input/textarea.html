@@ -2,10 +2,10 @@
 <c-vars
   id=""
   name=""
-  class=""
   placeholder=""
   label=""
   rows="3"
+  class=""
 />
 
 <div class="flex flex-col gap-1 {{ class }}">
@@ -22,9 +22,8 @@
     <textarea
       {% if id %}id="{{ id }}"{% endif %}
       {% if name %}name="{{ name }}"{% endif %}
-      {{ attrs }}
+      {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
       rows="{{ rows }}"
-      placeholder="{{ placeholder }}"
       class="w-full border border-md-outline rounded py-1.5 pe-2 focus:outline focus:outline-md-primary {% if icon %}pl-9{% else %}pl-2{% endif %}"
     ></textarea>
   </div>

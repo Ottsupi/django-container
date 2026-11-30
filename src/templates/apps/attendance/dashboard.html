@@ -33,27 +33,15 @@
             </c-table.tr>
           </c-table.thead>
           <c-table.tbody>
-            <c-table.tr>
-              <c-table.td>Caloocan</c-table.td>
-              <c-table.td>November 30, 2026</c-table.td>
-              <c-table.td>45 Members</c-table.td>
-              <c-table.td>40/45</c-table.td>
-              <c-table.td>View</c-table.td>
-            </c-table.tr>
-            <c-table.tr>
-              <c-table.td>Laguna</c-table.td>
-              <c-table.td>November 30, 2026</c-table.td>
-              <c-table.td>36 Members</c-table.td>
-              <c-table.td>20/36</c-table.td>
-              <c-table.td>View</c-table.td>
-            </c-table.tr>
-            <c-table.tr>
-              <c-table.td>Batangas</c-table.td>
-              <c-table.td>November 30, 2026</c-table.td>
-              <c-table.td>50 Members</c-table.td>
-              <c-table.td>50/50</c-table.td>
-              <c-table.td>View</c-table.td>
-            </c-table.tr>
+            {% for org_unit in org_units %}
+              <c-table.tr>
+                <c-table.td>{{ org_unit.display_name }}</c-table.td>
+                <c-table.td>November 30, 2026</c-table.td>
+                <c-table.td>45 Members</c-table.td>
+                <c-table.td>40/45</c-table.td>
+                <c-table.td>View</c-table.td>
+              </c-table.tr>
+            {% endfor %}
           </c-table.tbody>
         </c-table>
       </c-table.container>

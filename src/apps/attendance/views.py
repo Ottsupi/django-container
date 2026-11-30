@@ -11,14 +11,9 @@ logger = logging.getLogger(__name__)
 
 
 def index(request: HttpRequest):
-    logger.debug("Accessed Hello world! view")
-
-    message = "Attendance index"
-    if request.user.is_authenticated:
-        message = f"Hello {request.user.get_username()}!"
-
+    org_units = models.OrgUnit.objects.all()
     context = {
-        "message": message,
+        "org_units": org_units,
     }
 
     return render(request, "apps/attendance/dashboard.html", context)

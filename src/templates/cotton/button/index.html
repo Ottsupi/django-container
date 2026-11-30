@@ -60,7 +60,7 @@
 
 {% if type == 'a' %}
 <a {{ attrs }}
-   class="flex flex-row items-center hover:cursor-pointer transition-colors
+   class="flex flex-row justify-center items-center hover:cursor-pointer transition-colors
           {{ backgrounds|get_item:bg }}
           {{ hovers|get_item:hover }}
           {% if icon %}{{ icon_sizes|get_item:size }}{% else %}{{ sizes|get_item:size }}{% endif %}
@@ -72,7 +72,7 @@
 {% else %}
 <button {{ attrs }}
         type="{{ type }}"
-        class="flex flex-row items-center hover:cursor-pointer transition-colors
+        class="flex flex-row justify-center items-center hover:cursor-pointer transition-colors
               {{ backgrounds|get_item:bg }}
               {{ hovers|get_item:hover }}
               {% if icon %}{{ icon_sizes|get_item:size }}{% else %}{{ sizes|get_item:size }}{% endif %}

@@ -1,0 +1,64 @@
+{% extends "layouts/header.html" %}
+{% block page_title %}
+  Member | Attendance
+{% endblock page_title %}
+{% block content %}
+  <div class="grow w-full max-w-md mx-auto px-3 flex flex-col">
+    <div class="my-8"></div>
+    <div class="flex flex-col gap-2">
+      <div class="text-2xl font-bold">Member</div>
+      <div class="text-md-on-surface-variant">
+        Please provide the details of the new Member.
+        Information will be used for statistical purposes only.
+      </div>
+    </div>
+    <form method="post" class="flex flex-col gap-4">
+      {% csrf_token %}
+      <c-input.model.text :model="form.display_name"
+                          label="Display Name"
+                          placeholder="Jun-jun" />
+      <div class="flex flex-row gap-4">
+        <c-input.model.text :model="form.first_name"
+                            label="First Name"
+                            placeholder="Juan"
+                            class="w-full" />
+        <c-input.model.text :model="form.middle_name"
+                            label="Middle Name"
+                            placeholder="Carlos"
+                            class="w-full" />
+      </div>
+      <c-input.model.text :model="form.last_name"
+                          label="Last Name"
+                          placeholder="Dela Cruz" />
+      <c-input.model.textarea :model="form.address"
+                              label="Address"
+                              placeholder="Pilipinas" />
+      <div class="flex flex-row gap-4">
+        <c-input.model.text :model="form.contact_number"
+                            label="Contact Number"
+                            placeholder="0912 345 6789"
+                            class="w-full" />
+        <c-input.model.text :model="form.email"
+                            label="Email"
+                            placeholder="juan.delacruz@email.com"
+                            class="w-full" />
+      </div>
+      <c-input.model.text :model="form.active_org_unit"
+                          label="Org Unit"
+                          placeholder="Caloocan" />
+      <div class="my-1"></div>
+      <div class="flex flex-row gap-2">
+        <c-button type="submit" bg="primary" hover="none" class="text-center">
+          Add Member
+        </c-button>
+        <c-button href="{% url "attendance:index" %}"
+                  bg="surface-container"
+                  hover="none"
+                  class="text-center">
+          Cancel
+        </c-button>
+      </div>
+    </form>
+    <div class="my-8"></div>
+  </div>
+{% endblock content %}

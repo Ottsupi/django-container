@@ -24,3 +24,10 @@ class OrgUnitCreateView(CreateView):
     form_class = forms.OrgUnitForm
     template_name = "apps/attendance/org_unit/form.html"
     success_url = reverse_lazy("attendance:index")
+
+
+class MemberCreateView(CreateView):
+    model = models.Member
+    form_class = forms.MemberForm
+    template_name = "apps/attendance/member/form.html"
+    success_url = reverse_lazy("attendance:index")

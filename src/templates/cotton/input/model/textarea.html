@@ -1,0 +1,26 @@
+{# djlint:off H026 #}
+<c-vars
+  :model=""
+  label=""
+  placeholder=""
+  rows="3"
+  class=""
+/>
+<c-input.textarea {% if model %}
+                    id="{{ model.id_for_label }}"
+                    name="{{ model.html_name }}"
+                  {% endif %}
+                  label="Location"
+                  placeholder="Caloocan"
+                  rows="{{ rows }}"
+                  class="{{ class }}">
+
+  {% if form.display_name.errors %}
+    <c-slot name="error">
+      {% for error in form.display_name.errors %}
+        {{ error }}
+      {% endfor %}
+    </c-slot>
+  {% endif %}
+
+</c-input.textarea>

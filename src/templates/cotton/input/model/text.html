@@ -1,0 +1,31 @@
+{# djlint:off H026 #}
+<c-vars
+  :model=""
+  label=""
+  placeholder=""
+  class=""
+/>
+
+<c-input.text {% if model %}
+                id="{{ model.id_for_label }}"
+                name="{{ model.html_name }}"
+              {% endif %}
+              label="{{ label }}"
+              placeholder="{{ placeholder }}"
+              class="{{ class }}">
+
+  {% if icon %}
+    <c-slot name="icon">
+      {{ icon }}
+    </c-slot>
+  {% endif %}
+
+  {% if model.errors %}
+    <c-slot name="error">
+      {% for error in model.errors %}
+        {{ error }}
+      {% endfor %}
+    </c-slot>
+  {% endif %}
+
+</c-input.text>

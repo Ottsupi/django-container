@@ -16,7 +16,7 @@ def index(request: HttpRequest):
         "org_units": org_units,
     }
 
-    return render(request, "apps/attendance/dashboard.html", context)
+    return render(request, "apps/attendance/index.html", context)
 
 
 class OrgUnitCreateView(CreateView):

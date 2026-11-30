@@ -22,5 +22,5 @@ def index(request: HttpRequest):
 class OrgUnitCreateView(CreateView):
     model = models.OrgUnit
     form_class = forms.OrgUnitForm
-    template_name = "apps/attendance/forms/org_unit.html"
+    template_name = "apps/attendance/org_unit/form.html"
     success_url = reverse_lazy("attendance:index")

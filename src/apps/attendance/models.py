@@ -57,9 +57,9 @@ class Session(BaseModel):
 class Member(BaseModel):
     display_name = models.CharField(_("display name"), max_length=64, blank=True)
     first_name = models.CharField(_("first name"), max_length=64)
-    middle_name = models.CharField(_("middle name"), max_length=64)
+    middle_name = models.CharField(_("middle name"), max_length=64, blank=True)
     last_name = models.CharField(_("last name"), max_length=64)
-    address = models.TextField(_("address"))
+    address = models.TextField(_("address"), blank=True)
     contact_number = models.CharField(_("contact number"), max_length=64)
     email = models.EmailField(_("email"), max_length=254, blank=True)
     active_org_unit = models.ForeignKey(
@@ -67,6 +67,8 @@ class Member(BaseModel):
         verbose_name=_("active org unit"),
         related_name="members",
         on_delete=models.PROTECT,
+        blank=True,
+        null=True,
     )
 
     class Meta(BaseModel.Meta):

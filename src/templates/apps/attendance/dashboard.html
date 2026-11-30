@@ -41,6 +41,10 @@
                 <c-table.td>40/45</c-table.td>
                 <c-table.td>View</c-table.td>
               </c-table.tr>
+            {% empty %}
+              <c-table.tr>
+                <c-table.td colspan="5" class="text-center">No data</c-table.td>
+              </c-table.tr>
             {% endfor %}
           </c-table.tbody>
         </c-table>

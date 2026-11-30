@@ -8,7 +8,7 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between my-3 gap-3">
         <div class="flex flex-row items-center gap-3 shrink-0">
           <p class="font-bold text-2xl whitespace-nowrap">Organization Units</p>
-          <c-badge class="whitespace-nowrap">3 Total</c-badge>
+          <c-badge class="whitespace-nowrap">{{ org_units|length }} Total</c-badge>
         </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
           <c-input.text placeholder="Search..." class="w-full sm:flex-1 md:w-48 lg:w-64">
@@ -21,6 +21,7 @@
           </c-button>
         </div>
       </div>
+
       <c-table.container>
         <c-table>
           <c-table.thead>
@@ -39,6 +40,54 @@
                 <c-table.td>November 30, 2026</c-table.td>
                 <c-table.td>45 Members</c-table.td>
                 <c-table.td>40/45</c-table.td>
+                <c-table.td>View</c-table.td>
+              </c-table.tr>
+            {% empty %}
+              <c-table.tr>
+                <c-table.td colspan="5" class="text-center">No data</c-table.td>
+              </c-table.tr>
+            {% endfor %}
+          </c-table.tbody>
+        </c-table>
+      </c-table.container>
+
+      <div class="my-16"></div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between my-3 gap-3">
+        <div class="flex flex-row items-center gap-3 shrink-0">
+          <p class="font-bold text-2xl whitespace-nowrap">Members</p>
+          <c-badge class="whitespace-nowrap">{{ members|length }} Total</c-badge>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+          <c-input.text placeholder="Search..." class="w-full sm:flex-1 md:w-48 lg:w-64">
+            <c-slot name="icon">
+              <c-icon.search />
+            </c-slot>
+          </c-input.text>
+          <c-button href="{% url "attendance:member_create" %}" bg="primary" hover="none" class="justify-center whitespace-nowrap shrink-0">
+            <c-icon.plus /> New Member
+          </c-button>
+        </div>
+      </div>
+
+      <c-table.container>
+        <c-table>
+          <c-table.thead>
+            <c-table.tr>
+              <c-table.th>First Name</c-table.th>
+              <c-table.th>Last Name</c-table.th>
+              <c-table.th>Address</c-table.th>
+              <c-table.th>Org Unit</c-table.th>
+              <c-table.th>Actions</c-table.th>
+            </c-table.tr>
+          </c-table.thead>
+          <c-table.tbody>
+            {% for member in members %}
+              <c-table.tr>
+                <c-table.td>{{ member.first_name }}</c-table.td>
+                <c-table.td>{{ member.last_name }}</c-table.td>
+                <c-table.td>{{ member.contact_number }}</c-table.td>
+                <c-table.td>{{ member.active_org_unit.display_name }}</c-table.td>
                 <c-table.td>View</c-table.td>
               </c-table.tr>
             {% empty %}

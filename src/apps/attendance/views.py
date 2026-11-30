@@ -12,8 +12,10 @@ logger = logging.getLogger(__name__)
 
 def index(request: HttpRequest):
     org_units = models.OrgUnit.objects.all()
+    members = models.Member.objects.all()
     context = {
         "org_units": org_units,
+        "members": members,
     }
 
     return render(request, "apps/attendance/index.html", context)

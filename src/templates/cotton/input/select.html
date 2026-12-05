@@ -92,6 +92,14 @@
           </span>
         </li>
       </template>
+      <template x-if="options.length === 0">
+        <li
+          role="option"
+          class="relative flex w-full select-none justify-center items-center rounded py-1.5 pl-2"
+        >
+          <span>No options found</span>
+        </li>
+      </template>
     </ul>
   </div>
 

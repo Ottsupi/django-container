@@ -22,7 +22,7 @@
     {% if model.errors %}
       <c-slot name="error">
         {% for error in model.errors %}
-          <span>{{ error }}</span>
+          <p>{{ error }}</p>
         {% endfor %}
       </c-slot>
     {% endif %}

@@ -7,7 +7,7 @@
 {% if form.non_field_errors %}
   <c-form.error class="{{ class }}">
     {% for error in form.non_field_errors %}
-      <span>{{ error }}</span>
+      <p>{{ error }}</p>
     {% endfor %}
   </c-form.error>
 {% endif %}

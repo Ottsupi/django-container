@@ -3,7 +3,28 @@
   Home | {{ block.super }}
 {% endblock page_title %}
 {% block content %}
-  <div class="flex flex-col items-center justify-center gap-4">
-    <h1 class="text-8xl">{{ message }}</h1>
-  </div>
+  <main class="w-full max-w-lg mx-auto flex flex-col">
+    <div class="mx-3">
+      <div class="my-8"></div>
+      <h1 class="text-4xl font-bold">Apps</h1>
+      <div class="my-3"></div>
+      <hr class="border-md-outline">
+      <div class="my-2"></div>
+      <div class="grid grid-cols-3 gap-3 p-3">
+        <a href="{% url "attendance:index" %}"
+           class="flex flex-col justify-center items-center aspect-square gap-3 bg-md-surface-container hover:bg-md-primary hover:text-md-on-primary transition cursor-pointer rounded">
+          <c-icon.users class="size-24" />
+          <p class="text-2xl">Attendance</p>
+        </a>
+        <a class="flex flex-col justify-center items-center aspect-square gap-3 bg-md-surface-container hover:bg-md-primary hover:text-md-on-primary transition cursor-pointer rounded">
+          <c-icon.chart class="size-24" />
+          <p class="text-2xl">Translations</p>
+        </a>
+        <a class="flex flex-col justify-center items-center aspect-square gap-3 bg-md-surface-container hover:bg-md-primary hover:text-md-on-primary transition cursor-pointer rounded">
+          <c-icon.dashboard class="size-24" />
+          <p class="text-2xl">Keyboards</p>
+        </a>
+      </div>
+    </div>
+  </main>
 {% endblock content %}

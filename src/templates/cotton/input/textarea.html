@@ -2,6 +2,7 @@
 <c-vars
   id=""
   name=""
+  initialValue=""
   placeholder=""
   label=""
   rows="3"
@@ -25,7 +26,7 @@
       placeholder="{{ placeholder }}"
       rows="{{ rows }}"
       class="w-full border border-md-outline rounded py-1.5 pe-2 focus:outline focus:outline-md-primary {% if icon %}pl-9{% else %}pl-2{% endif %}"
-    ></textarea>
+    >{{ initialValue }}</textarea>
   </div>
 
   {% if error %}

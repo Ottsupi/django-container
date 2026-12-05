@@ -2,6 +2,7 @@
 <c-vars
   :model=""
   label=""
+  initialValue=""
   placeholder=""
   rows="3"
   class=""
@@ -9,6 +10,7 @@
 <c-input.textarea
     id="{{ model.id_for_label }}"
     name="{{ model.html_name }}"
+    initialValue="{{ initialValue|default:model.value|default:'' }}"
     label="Location"
     placeholder="Caloocan"
     rows="{{ rows }}"

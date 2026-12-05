@@ -10,3 +10,4 @@ pyrefly==1.5.*
 django-stubs==6.1.*
 ruff==0.17.*
 invoke==3.0.*
+types-invoke==2.0.*

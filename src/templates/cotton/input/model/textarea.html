@@ -19,7 +19,7 @@
 
   {% if model.errors %}
     <c-slot name="error">
-      {% for error in form.display_name.errors %}
+      {% for error in model.errors %}
         <span>{{ error }}</span>
       {% endfor %}
     </c-slot>

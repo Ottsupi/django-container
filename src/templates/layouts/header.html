@@ -12,10 +12,10 @@
             <c-icon.left-panel />
           </c-button>
           <div class="block lg:hidden border-s border-md-outline-variant h-10 mx-1 transition-colors"></div>
-          <div class="flex flex-row items-center">
+          <a href="{% url "main:index" %}" class="flex flex-row items-center">
             <c-logo />
             <c-logo-label class="hidden md:block" />
-          </div>
+          </a>
           <div class="hidden lg:flex border-s-2 border-md-outline-variant h-10 ms-4 me-2 transition-colors"></div>
           <nav class="hidden lg:flex flex-row gap-1">
             <c-button href="{% url "attendance:index" %}"  hover="primary">

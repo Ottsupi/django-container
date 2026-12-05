@@ -6,19 +6,19 @@
   rows="3"
   class=""
 />
-<c-input.textarea {% if model %}
-                    id="{{ model.id_for_label }}"
-                    name="{{ model.html_name }}"
-                  {% endif %}
-                  label="Location"
-                  placeholder="Caloocan"
-                  rows="{{ rows }}"
-                  class="{{ class }}">
+<c-input.textarea
+    id="{{ model.id_for_label }}"
+    name="{{ model.html_name }}"
+    label="Location"
+    placeholder="Caloocan"
+    rows="{{ rows }}"
+    class="{{ class }}"
+  >
 
-  {% if form.display_name.errors %}
+  {% if model.errors %}
     <c-slot name="error">
       {% for error in form.display_name.errors %}
-        {{ error }}
+        <span>{{ error }}</span>
       {% endfor %}
     </c-slot>
   {% endif %}

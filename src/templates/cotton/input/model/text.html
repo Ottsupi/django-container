@@ -6,13 +6,13 @@
   class=""
 />
 
-<c-input.text {% if model %}
-                id="{{ model.id_for_label }}"
-                name="{{ model.html_name }}"
-              {% endif %}
-              label="{{ label }}"
-              placeholder="{{ placeholder }}"
-              class="{{ class }}">
+<c-input.text
+    id="{{ model.id_for_label }}"
+    name="{{ model.html_name }}"
+    label="{{ label }}"
+    placeholder="{{ placeholder }}"
+    class="{{ class }}"
+  >
 
   {% if icon %}
     <c-slot name="icon">
@@ -23,7 +23,7 @@
   {% if model.errors %}
     <c-slot name="error">
       {% for error in model.errors %}
-        {{ error }}
+        <span>{{ error }}</span>
       {% endfor %}
     </c-slot>
   {% endif %}

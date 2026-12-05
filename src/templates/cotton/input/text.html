@@ -7,10 +7,10 @@
   class=""
 />
 
-<div class="flex flex-col gap-1 {{ class }}">
+<div class="w-full flex flex-col gap-1 {{ class }}">
   {% if label %}
     <label
-      {% if id %}for="{{ id }}"{% endif %}
+      for="{{ id }}"
       class="text-sm font-medium text-md-on-surface"
     >
       {{ label }}
@@ -28,17 +28,17 @@
 
     <input
       type="text"
-      {% if id %}id="{{ id }}"{% endif %}
-      {% if name %}name="{{ name }}"{% endif %}
-      {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+      id="{{ id }}"
+      name="{{ name }}"
+      placeholder="{{ placeholder }}"
       class="w-full border border-md-outline rounded py-1.5 pe-2 focus:outline focus:outline-md-primary {% if icon %}pl-9{% else %}pl-2{% endif %}"
     >
   </div>
 
   {% if error %}
-    <span class="text-sm text-md-error">
+    <div class="flex flex-col gap-1 text-sm text-md-error">
       {{ error }}
-    </span>
+    </div>
   {% endif %}
 
 </div>

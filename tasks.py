@@ -1,9 +1,17 @@
+import os
+import sys
 from pathlib import Path
 
+import django
+from django.db import connection
 from invoke import Collection, task
+
+# Reads environment
 
 ROOT_DIR = Path(__file__).resolve().parent
 SRC_DIR = ROOT_DIR / "src"
+PROJECT_NAME = os.getenv("PROJECT_NAME")
+APP_ENV = os.getenv("ENVIRONMENT")
 
 
 # --- Root Tasks ---
@@ -88,8 +96,27 @@ def migrate(c):
 @task
 def reset(c):
     """Reset the database."""
-    with c.cd(str(SRC_DIR)):
-        c.run("python manage.py reset_db", pty=True)
+    src_path = str(SRC_DIR)
+    if src_path not in sys.path:
+        sys.path.insert(0, src_path)
+
+    django.setup()
+
+    print(
+        "You have requested a database reset.\n"
+        "This will IRREVERSIBLY DESTROY ALL data in the database.\n"
+        f"Environment: {APP_ENV}\n"
+        f"Project:     {PROJECT_NAME}\n"
+        f"Database:    {connection.settings_dict['NAME']}"
+    )
+
+    answer = input("\nAre you sure you want to continue? [Y/N]: ")
+    if answer.strip().lower() != "y":
+        print("Aborted.")
+        return
+
+    with c.cd(src_path):
+        c.run("python manage.py reset_db --noinput", pty=True)
 
 
 # --- Namespace Configuration ---

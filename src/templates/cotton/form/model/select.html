@@ -10,7 +10,7 @@
 />
 
 {% with select_options=model|to_select_options %}
-  <c-input.select
+  <c-form.select
     id="{{ model.id_for_label }}"
     name="{{ model.html_name }}"
     label="{{ label|default:model.label }}"
@@ -26,5 +26,5 @@
         {% endfor %}
       </c-slot>
     {% endif %}
-  </c-input.select>
+  </c-form.select>
 {% endwith %}

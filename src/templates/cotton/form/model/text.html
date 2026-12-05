@@ -7,7 +7,7 @@
   class=""
 />
 
-<c-input.text
+<c-form.text
     id="{{ model.id_for_label }}"
     name="{{ model.html_name }}"
     initialValue="{{ initialValue|default:model.value|default:'' }}"
@@ -30,4 +30,4 @@
     </c-slot>
   {% endif %}
 
-</c-input.text>
+</c-form.text>

@@ -15,32 +15,32 @@
     <div class="my-3"></div>
     <form method="post" class="flex flex-col gap-4">
       {% csrf_token %}
-      <c-input.model.select :model="form.active_org_unit"
+      <c-form.model.select :model="form.active_org_unit"
                             label="Org Unit"
                             placeholder="Select Org Unit" />
-      <c-input.model.text :model="form.display_name"
+      <c-form.model.text :model="form.display_name"
                           label="Display Name"
                           placeholder="Jun-jun" />
       <div class="flex flex-row gap-4">
-        <c-input.model.text :model="form.first_name"
+        <c-form.model.text :model="form.first_name"
                             label="First Name"
                             placeholder="Juan" />
-        <c-input.model.text :model="form.middle_name"
+        <c-form.model.text :model="form.middle_name"
                             label="Middle Name"
                             placeholder="Carlos" />
       </div>
-      <c-input.model.text :model="form.last_name"
+      <c-form.model.text :model="form.last_name"
                           label="Last Name"
                           placeholder="Dela Cruz" />
-      <c-input.model.textarea :model="form.address"
+      <c-form.model.textarea :model="form.address"
                               label="Address"
                               placeholder="Pilipinas" />
       <div class="flex flex-row gap-4">
-        <c-input.model.text :model="form.contact_number"
+        <c-form.model.text :model="form.contact_number"
                             label="Contact Number"
                             placeholder="0912 345 6789"
                             class="w-full" />
-        <c-input.model.text :model="form.email"
+        <c-form.model.text :model="form.email"
                             label="Email"
                             placeholder="juan.delacruz@email.com"
                             class="w-full" />

@@ -7,7 +7,7 @@
   rows="3"
   class=""
 />
-<c-input.textarea
+<c-form.textarea
     id="{{ model.id_for_label }}"
     name="{{ model.html_name }}"
     initialValue="{{ initialValue|default:model.value|default:'' }}"
@@ -16,7 +16,6 @@
     rows="{{ rows }}"
     class="{{ class }}"
   >
-
   {% if model.errors %}
     <c-slot name="error">
       {% for error in model.errors %}
@@ -24,5 +23,4 @@
       {% endfor %}
     </c-slot>
   {% endif %}
-
-</c-input.textarea>
+</c-form.textarea>

@@ -18,7 +18,7 @@
           </div>
           <div class="hidden lg:flex border-s-2 border-md-outline-variant h-10 ms-4 me-2 transition-colors"></div>
           <nav class="hidden lg:flex flex-row gap-1">
-            <c-button hover="primary">
+            <c-button href="{% url "attendance:index" %}"  hover="primary">
               <c-icon.dashboard />
               Dashboard
             </c-button>
@@ -29,14 +29,6 @@
             <c-button hover="primary">
               <c-icon.users />
               Members
-            </c-button>
-            <c-button hover="primary">
-              <c-icon.wrench />
-              Services
-            </c-button>
-            <c-button hover="primary">
-              <c-icon.chart />
-              Reports
             </c-button>
           </nav>
         </div>

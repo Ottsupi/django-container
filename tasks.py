@@ -1,0 +1,79 @@
+from pathlib import Path
+
+from invoke import task
+
+ROOT_DIR = Path(__file__).resolve().parent
+SRC_DIR = ROOT_DIR / "src"
+
+
+@task
+def install(c):
+    """Install development dependencies."""
+    req_file = ROOT_DIR / "requirements/requirements.dev.txt"
+    c.run(f"pip install --no-cache-dir -r {req_file}")
+
+
+@task
+def run(c, host="0.0.0.0", port=8000):
+    """Run the Django development server."""
+    with c.cd(str(SRC_DIR)):
+        c.run(f"python manage.py runserver_plus {host}:{port}", pty=True)
+
+
+@task
+def migrations(c):
+    """Create new database migrations."""
+    with c.cd(str(SRC_DIR)):
+        c.run("python manage.py makemigrations", pty=True)
+
+
+@task
+def migrate(c):
+    """Apply database migrations."""
+    with c.cd(str(SRC_DIR)):
+        c.run("python manage.py migrate", pty=True)
+
+
+@task
+def superuser(c):
+    """Create a Django superuser."""
+    with c.cd(str(SRC_DIR)):
+        c.run("python manage.py createsuperuser", pty=True)
+
+
+@task
+def static(c):
+    """Collect static files."""
+    with c.cd(str(SRC_DIR)):
+        c.run("python manage.py collectstatic", pty=True)
+
+
+@task
+def app(c, name=None):
+    """Create a new Django app inside src/apps/."""
+    if not name:
+        name = input("What is the name of the app? ").strip()
+
+    app_dir = SRC_DIR / "apps" / name
+    app_dir.mkdir(parents=True, exist_ok=True)
+
+    with c.cd(str(SRC_DIR)):
+        c.run(f"python manage.py startapp {name} apps/{name}")
+
+    print(
+        f"Don't forget to update the app name in '{app_dir.relative_to(ROOT_DIR)}/apps.py'!"
+    )
+
+
+@task
+def shell(c):
+    """Launch the Django shell_plus."""
+    with c.cd(str(SRC_DIR)):
+        c.run("python manage.py shell_plus", pty=True)
+
+
+@task
+def urls(c):
+    """Display all project URLs."""
+    with c.cd(str(SRC_DIR)):
+        c.run("python manage.py show_urls")

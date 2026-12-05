@@ -1,0 +1,30 @@
+{# djlint:off H026 #}
+{% load form_helpers %}
+
+<c-vars
+  :model=""
+  label=""
+  initialValue=""
+  placeholder=""
+  class=""
+/>
+
+{% with select_options=model|to_select_options %}
+  <c-input.select
+    id="{{ model.id_for_label }}"
+    name="{{ model.html_name }}"
+    label="{{ label|default:model.label }}"
+    initialValue="{{ initialValue|default:model.value|default:'' }}"
+    placeholder="{{ placeholder }}"
+    :options="select_options"
+    class="{{ class }}"
+  >
+    {% if model.errors %}
+      <c-slot name="error">
+        {% for error in model.errors %}
+          <span>{{ error }}</span>
+        {% endfor %}
+      </c-slot>
+    {% endif %}
+  </c-input.select>
+{% endwith %}

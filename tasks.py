@@ -1,9 +1,12 @@
 from pathlib import Path
 
-from invoke import task
+from invoke import Collection, task
 
 ROOT_DIR = Path(__file__).resolve().parent
 SRC_DIR = ROOT_DIR / "src"
+
+
+# --- Root Tasks ---
 
 
 @task
@@ -18,20 +21,6 @@ def run(c, host="0.0.0.0", port=8000):
     """Run the Django development server."""
     with c.cd(str(SRC_DIR)):
         c.run(f"python manage.py runserver_plus {host}:{port}", pty=True)
-
-
-@task
-def migrations(c):
-    """Create new database migrations."""
-    with c.cd(str(SRC_DIR)):
-        c.run("python manage.py makemigrations", pty=True)
-
-
-@task
-def migrate(c):
-    """Apply database migrations."""
-    with c.cd(str(SRC_DIR)):
-        c.run("python manage.py migrate", pty=True)
 
 
 @task
@@ -77,3 +66,40 @@ def urls(c):
     """Display all project URLs."""
     with c.cd(str(SRC_DIR)):
         c.run("python manage.py show_urls")
+
+
+# --- Database Tasks ---
+
+
+@task
+def migrations(c):
+    """Create new database migrations."""
+    with c.cd(str(SRC_DIR)):
+        c.run("python manage.py makemigrations", pty=True)
+
+
+@task
+def migrate(c):
+    """Apply database migrations."""
+    with c.cd(str(SRC_DIR)):
+        c.run("python manage.py migrate", pty=True)
+
+
+@task
+def reset(c):
+    """Reset the database."""
+    with c.cd(str(SRC_DIR)):
+        c.run("python manage.py reset_db", pty=True)
+
+
+# --- Namespace Configuration ---
+# Note: Once you define a custom `ns`, Invoke only exposes tasks explicitly added to it.
+
+ns = Collection(install, run, superuser, static, app, shell, urls)
+
+db = Collection("db")
+db.add_task(migrations)
+db.add_task(migrate)
+db.add_task(reset)
+
+ns.add_collection(db)

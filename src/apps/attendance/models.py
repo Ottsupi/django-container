@@ -1,8 +1,14 @@
+from typing import TYPE_CHECKING
+
+from django.conf import settings
 from django.db import models
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from apps.main.models import BaseModel
+
+if TYPE_CHECKING:
+    from apps.accounts.models import User
 
 
 class Organization(BaseModel):
@@ -29,6 +35,35 @@ class OrgUnit(BaseModel):
 
     def __str__(self):
         return self.display_name
+
+    def get_absolute_url(self):
+        return reverse("org_unit_detail", kwargs={"pk": self.pk})
+
+
+class OrgUnitOfficer(BaseModel):
+    class Role(models.TextChoices):
+        ATTENDANCE_MONITOR = "attendance_monitor", "Attendance Monitor"
+
+    user: models.ForeignKey[User, User] = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name=_("user"),
+        on_delete=models.CASCADE,
+        related_name="org_unit_offices",
+    )
+    org_unit = models.ForeignKey(
+        "attendance.OrgUnit",
+        verbose_name=_("assigned org unit"),
+        on_delete=models.CASCADE,
+        related_name="officers",
+    )
+    role = models.CharField(
+        _("role"),
+        max_length=64,
+        choices=Role.choices,
+    )
+
+    def __str__(self):
+        return self.role
 
     def get_absolute_url(self):
         return reverse("org_unit_detail", kwargs={"pk": self.pk})

@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "allauth.account",
     "django_cotton",
     # Local apps
+    "apps.accounts",
     "apps.main",
     "apps.attendance",
 ]
@@ -128,10 +129,21 @@ else:
 # https://docs.allauth.org/en/latest/installation/quickstart.html
 
 AUTHENTICATION_BACKENDS = [
-    "django.contrib.auth.backends.ModelBackend",  # Needed to login by username in Django admin
-    "allauth.account.auth_backends.AuthenticationBackend",  # `allauth` specific authentication methods
+    # Needed to login at Django admin and also by custom permission backends
+    "django.contrib.auth.backends.ModelBackend",
+    # `allauth` specific authentication methods
+    "allauth.account.auth_backends.AuthenticationBackend",
 ]
 
+
+# Custom User Model
+# https://docs.allauth.org/en/latest/account/advanced.html#custom-user-models
+
+AUTH_USER_MODEL = "accounts.User"
+
+ACCOUNT_USER_MODEL_USERNAME_FIELD = None
+ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
+ACCOUNT_LOGIN_METHODS = {"email"}
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators

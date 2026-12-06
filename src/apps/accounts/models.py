@@ -15,7 +15,8 @@ class UserManager(BaseUserManager["User"]):
         self, email: str, password: str | None = None, **kwargs: object
     ) -> User:
         if not email:
-            raise ValueError("The Email field must be set")
+            msg = "Account must have email"
+            raise ValueError(msg)
         email = self.normalize_email(email)
         user = self.model(email=email, **kwargs)
         user.set_password(password)
@@ -25,6 +26,9 @@ class UserManager(BaseUserManager["User"]):
     def create_user(
         self, email: str, password: str | None = None, **kwargs: object
     ) -> User:
+        if not email:
+            msg = "Account must have password"
+            raise ValueError(msg)
         kwargs.setdefault("is_staff", False)
         kwargs.setdefault("is_superuser", False)
         return self._create_user(email, password, **kwargs)
@@ -36,9 +40,11 @@ class UserManager(BaseUserManager["User"]):
         kwargs.setdefault("is_superuser", True)
 
         if kwargs.get("is_staff") is not True:
-            raise ValueError("Superuser must have is_staff=True")
+            msg = "Superuser must be staff"
+            raise ValueError(msg)
         if kwargs.get("is_superuser") is not True:
-            raise ValueError("Superuser must have is_superuser=True")
+            msg = "Superuser must be superuser"
+            raise ValueError(msg)
 
         return self._create_user(email, password, **kwargs)
 

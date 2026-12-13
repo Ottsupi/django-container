@@ -2,7 +2,6 @@ from typing import TYPE_CHECKING
 
 from django.conf import settings
 from django.db import models
-from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from apps.main.models import BaseModel
@@ -21,14 +20,11 @@ class Organization(BaseModel):
     def __str__(self):
         return self.display_name
 
-    def get_absolute_url(self):
-        return reverse("organization_detail", kwargs={"pk": self.pk})
-
 
 class OrgUnit(BaseModel):
     organization = models.ForeignKey(
         Organization,
-        verbose_name=_(""),
+        verbose_name=_("organization"),
         on_delete=models.PROTECT,
     )
     display_name = models.CharField(_("display name"), max_length=128)
@@ -40,9 +36,6 @@ class OrgUnit(BaseModel):
 
     def __str__(self):
         return self.display_name
-
-    def get_absolute_url(self):
-        return reverse("org_unit_detail", kwargs={"pk": self.pk})
 
 
 class OrgUnitOfficer(BaseModel):
@@ -61,7 +54,7 @@ class OrgUnitOfficer(BaseModel):
     )
     organization = models.ForeignKey(
         Organization,
-        verbose_name=_(""),
+        verbose_name=_("organization"),
         on_delete=models.PROTECT,
     )
     org_unit = models.ForeignKey(
@@ -73,15 +66,12 @@ class OrgUnitOfficer(BaseModel):
     def __str__(self):
         return self.role
 
-    def get_absolute_url(self):
-        return reverse("org_unit_detail", kwargs={"pk": self.pk})
-
 
 class Session(BaseModel):
     date = models.DateField(_("date"), auto_now=False, auto_now_add=False)
     organization = models.ForeignKey(
         Organization,
-        verbose_name=_(""),
+        verbose_name=_("organization"),
         on_delete=models.PROTECT,
     )
     org_unit = models.ForeignKey(
@@ -96,9 +86,6 @@ class Session(BaseModel):
 
     def __str__(self):
         return f"{self.date.isoformat()} {self.org_unit.display_name}"
-
-    def get_absolute_url(self):
-        return reverse("session_detail", kwargs={"pk": self.pk})
 
 
 class Member(BaseModel):
@@ -118,7 +105,7 @@ class Member(BaseModel):
     )
     organization = models.ForeignKey(
         Organization,
-        verbose_name=_(""),
+        verbose_name=_("organization"),
         on_delete=models.PROTECT,
     )
 
@@ -131,9 +118,6 @@ class Member(BaseModel):
             return self.display_name
         return f"{self.first_name} {self.last_name}"
 
-    def get_absolute_url(self):
-        return reverse("member_detail", kwargs={"pk": self.pk})
-
 
 class Attendance(BaseModel):
     is_present = models.BooleanField(_("is present"))
@@ -144,12 +128,12 @@ class Attendance(BaseModel):
     )
     session = models.ForeignKey(
         "attendance.Session",
-        verbose_name=_(""),
+        verbose_name=_("session"),
         on_delete=models.PROTECT,
     )
     organization = models.ForeignKey(
         Organization,
-        verbose_name=_(""),
+        verbose_name=_("organization"),
         on_delete=models.PROTECT,
     )
     org_unit = models.ForeignKey(
@@ -164,6 +148,3 @@ class Attendance(BaseModel):
 
     def __str__(self):
         return f"{self.session} - {self.member} - {self.is_present}"
-
-    def get_absolute_url(self):
-        return reverse("attendance_detail", kwargs={"pk": self.pk})

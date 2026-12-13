@@ -1,6 +1,7 @@
 {# djlint:off H026 #}
 <c-vars
   type="a"
+  href=""
   class=""
   bg="none"
   :backgrounds="{
@@ -60,6 +61,7 @@
 
 {% if type == 'a' %}
 <a {{ attrs }}
+  {% if href %}href="{{ href }}"{% endif %}
    class="flex flex-row items-center hover:cursor-pointer transition-colors
           {{ backgrounds|get_item:bg }}
           {{ hovers|get_item:hover }}

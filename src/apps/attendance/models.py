@@ -39,17 +39,18 @@ class OrgUnit(BaseModel):
 
 
 class OrgUnitOfficer(BaseModel):
-    class Role(models.TextChoices):
-        ATTENDANCE_MONITOR = "attendance_monitor", "Attendance Monitor"
+    class Role(models.IntegerChoices):
+        ADMIN = 100, _("Admin")
+        MANAGER = 200, _("Manager")
+        ATTENDANCE_MONITOR = 300, _("Attendance Monitor")
 
     user: models.ForeignKey[User, User] = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         verbose_name=_("user"),
         on_delete=models.PROTECT,
     )
-    role = models.CharField(
+    role = models.IntegerField(
         _("role"),
-        max_length=64,
         choices=Role.choices,
     )
     organization = models.ForeignKey(
@@ -64,7 +65,7 @@ class OrgUnitOfficer(BaseModel):
     )
 
     def __str__(self):
-        return self.role
+        return str(self.role)
 
 
 class Session(BaseModel):

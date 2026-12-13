@@ -38,6 +38,8 @@
         </div>
         {% if user.is_authenticated %}
           {% include "layouts/header/partials/account_menu.html" %}
+        {% else %}
+          <c-button href="{% url "account_login" %}" bg="primary" hover="none">Login</c-button>
         {% endif %}
       </div>
     </header>

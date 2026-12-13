@@ -26,6 +26,11 @@ class Organization(BaseModel):
 
 
 class OrgUnit(BaseModel):
+    organization = models.ForeignKey(
+        Organization,
+        verbose_name=_(""),
+        on_delete=models.PROTECT,
+    )
     display_name = models.CharField(_("display name"), max_length=128)
     location = models.TextField(_("location"))
 
@@ -47,19 +52,22 @@ class OrgUnitOfficer(BaseModel):
     user: models.ForeignKey[User, User] = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         verbose_name=_("user"),
-        on_delete=models.CASCADE,
-        related_name="org_unit_offices",
-    )
-    org_unit = models.ForeignKey(
-        "attendance.OrgUnit",
-        verbose_name=_("assigned org unit"),
-        on_delete=models.CASCADE,
-        related_name="officers",
+        on_delete=models.PROTECT,
     )
     role = models.CharField(
         _("role"),
         max_length=64,
         choices=Role.choices,
+    )
+    organization = models.ForeignKey(
+        Organization,
+        verbose_name=_(""),
+        on_delete=models.PROTECT,
+    )
+    org_unit = models.ForeignKey(
+        OrgUnit,
+        verbose_name=_("assigned org unit"),
+        on_delete=models.PROTECT,
     )
 
     def __str__(self):
@@ -71,11 +79,15 @@ class OrgUnitOfficer(BaseModel):
 
 class Session(BaseModel):
     date = models.DateField(_("date"), auto_now=False, auto_now_add=False)
+    organization = models.ForeignKey(
+        Organization,
+        verbose_name=_(""),
+        on_delete=models.PROTECT,
+    )
     org_unit = models.ForeignKey(
-        "attendance.OrgUnit",
+        OrgUnit,
         verbose_name=_("org unit"),
-        related_name="sessions",
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
     )
 
     class Meta(BaseModel.Meta):
@@ -98,12 +110,16 @@ class Member(BaseModel):
     contact_number = models.CharField(_("contact number"), max_length=64, blank=True)
     email = models.EmailField(_("email"), max_length=254, blank=True)
     active_org_unit = models.ForeignKey(
-        "attendance.OrgUnit",
+        OrgUnit,
         verbose_name=_("active org unit"),
-        related_name="members",
         on_delete=models.PROTECT,
         blank=True,
         null=True,
+    )
+    organization = models.ForeignKey(
+        Organization,
+        verbose_name=_(""),
+        on_delete=models.PROTECT,
     )
 
     class Meta(BaseModel.Meta):
@@ -124,14 +140,22 @@ class Attendance(BaseModel):
     member = models.ForeignKey(
         "attendance.Member",
         verbose_name=_("member"),
-        related_name="attendance",
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
     )
     session = models.ForeignKey(
         "attendance.Session",
         verbose_name=_(""),
-        related_name="attendance",
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
+    )
+    organization = models.ForeignKey(
+        Organization,
+        verbose_name=_(""),
+        on_delete=models.PROTECT,
+    )
+    org_unit = models.ForeignKey(
+        OrgUnit,
+        verbose_name=_("org unit"),
+        on_delete=models.PROTECT,
     )
 
     class Meta(BaseModel.Meta):

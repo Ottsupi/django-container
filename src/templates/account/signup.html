@@ -1,0 +1,103 @@
+{% extends "layouts/blank.html" %}
+{% load i18n %}
+{% block page_title %}
+  {% trans "Sign Up" %} | {{ block.super }}
+{% endblock page_title %}
+{% block content %}
+  <div class="relative min-h-screen flex flex-col items-center justify-center px-4 py-12">
+    <div class="absolute top-4 right-4">
+      <c-theme.button hover="surface-container">
+        <c-theme.icon />
+      </c-theme.button>
+    </div>
+
+    <main class="w-full max-w-120 flex flex-col gap-6">
+      <a href="{% url "main:index" %}"
+         class="flex flex-row items-center justify-center">
+        <c-logo />
+        <c-logo-label />
+      </a>
+
+      <div class="bg-md-surface-container border border-md-outline-variant rounded-lg p-6 md:p-8 flex flex-col gap-6 shadow-sm transition-colors">
+        <div class="flex flex-col gap-1 text-center">
+          <h1 class="text-2xl font-bold">{% trans "Registration" %}</h1>
+          <p class="text-sm text-md-on-surface-variant">
+            {% trans "Create an account to get started." %}
+          </p>
+        </div>
+
+        {% url "account_signup" as action_url %}
+        <form method="post" action="{{ action_url }}" class="flex flex-col gap-4">
+          {% csrf_token %}
+          {{ redirect_field }}
+
+          <c-form.model.non-field-errors :form="form" />
+
+          <c-form.model.text :model="form.email"
+                             autocomplete="email"
+                             required
+                             autofocus />
+
+          <c-form.password id="{{ form.password1.id_for_label }}"
+                           name="{{ form.password1.html_name }}"
+                           label="{{ form.password1.label }}"
+                           placeholder="{{ form.password1.field.widget.attrs.placeholder|default:'Password' }}"
+                           autocomplete="new-password"
+                           required>
+            {% if form.password1.errors %}
+              <c-slot name="error">
+                {% for error in form.password1.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </c-slot>
+            {% endif %}
+          </c-form.password>
+
+          {% if form.password2 %}
+            <c-form.password id="{{ form.password2.id_for_label }}"
+                             name="{{ form.password2.html_name }}"
+                             label="{{ form.password2.label }}"
+                             placeholder="{{ form.password2.field.widget.attrs.placeholder|default:'Password (again)' }}"
+                             autocomplete="new-password"
+                             required>
+              {% if form.password2.errors %}
+                <c-slot name="error">
+                  {% for error in form.password2.errors %}
+                    <p>{{ error }}</p>
+                  {% endfor %}
+                </c-slot>
+              {% endif %}
+            </c-form.password>
+          {% endif %}
+
+          {% if form.password1.help_text %}
+            <div class="text-xs text-md-on-surface-variant mt-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-0.5">
+              {{ form.password1.help_text|safe }}
+            </div>
+          {% endif %}
+
+          <c-button type="submit"
+                    bg="primary"
+                    hover="none"
+                    class="w-full mt-2 text-center font-medium justify-center">
+            {% trans "Register" %}
+          </c-button>
+        </form>
+
+        {% if login_url %}
+          <div class="border-t border-md-outline-variant pt-4 text-center text-sm text-md-on-surface-variant">
+            <div class="flex flex-col">
+              <p>
+                {% trans "Already have an account?" %}
+              </p>
+              <a href="{{ login_url }}"
+                class="font-medium text-md-primary hover:underline">
+                {% trans "Login here!" %}
+              </a>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </main>
+  </div>
+{% endblock content %}

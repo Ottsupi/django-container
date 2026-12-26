@@ -1,0 +1,110 @@
+{% extends "layouts/blank.html" %}
+{% load i18n %}
+{% block page_title %}
+  {% trans "Sign In" %} | {{ block.super }}
+{% endblock page_title %}
+{% block content %}
+  <div class="relative min-h-screen flex flex-col items-center justify-center px-4 py-12">
+    <div class="absolute top-4 right-4">
+      <c-theme.button hover="surface-container">
+        <c-theme.icon />
+      </c-theme.button>
+    </div>
+
+    <main class="w-full max-w-120 flex flex-col gap-6">
+      <a href="{% url "main:index" %}"
+         class="flex flex-row items-center justify-center">
+        <c-logo />
+        <c-logo-label />
+      </a>
+
+      <div class="bg-md-surface-container border border-md-outline-variant rounded-lg p-6 md:p-8 flex flex-col gap-6 shadow-sm transition-colors">
+        <div class="flex flex-col gap-1 text-center">
+          <h1 class="text-2xl font-bold">{% trans "Login" %}</h1>
+          <p class="text-sm text-md-on-surface-variant">
+            {% trans "Enter your email and password to continue." %}
+          </p>
+        </div>
+
+        {% url "account_login" as action_url %}
+        <form method="post" action="{{ action_url }}" class="flex flex-col gap-4">
+          {% csrf_token %}
+          {{ redirect_field }}
+
+          <c-form.model.non-field-errors :form="form" />
+
+          <c-form.model.text :model="form.login"
+                             autocomplete="email"
+                             required
+                             autofocus />
+
+          {% url "account_reset_password" as reset_password_url %}
+          <c-form.password id="{{ form.password.id_for_label }}"
+                           name="{{ form.password.html_name }}"
+                           label="{{ form.password.label }}"
+                           placeholder="{{ form.password.field.widget.attrs.placeholder|default:'Password' }}"
+                           autocomplete="current-password"
+                           required>
+            {% if reset_password_url %}
+              <c-slot name="label_extra">
+                <a href="{{ reset_password_url }}"
+                   class="text-sm text-md-primary hover:underline">
+                  {% trans "Forgot password?" %}
+                </a>
+              </c-slot>
+            {% endif %}
+            {% if form.password.errors %}
+              <c-slot name="error">
+                {% for error in form.password.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </c-slot>
+            {% endif %}
+          </c-form.password>
+
+          {% if form.remember %}
+            <div class="flex flex-col gap-1">
+              <label for="{{ form.remember.id_for_label }}"
+                     class="inline-flex items-center gap-2 text-sm text-md-on-surface select-none cursor-pointer">
+                <input type="checkbox"
+                       id="{{ form.remember.id_for_label }}"
+                       name="{{ form.remember.html_name }}"
+                       {% if form.remember.value %}checked{% endif %}
+                       class="size-4 rounded border-md-outline accent-md-primary">
+                <span>{{ form.remember.label }}</span>
+              </label>
+              {% if form.remember.errors %}
+                <c-form.error>
+                  {% for error in form.remember.errors %}
+                    <p>{{ error }}</p>
+                  {% endfor %}
+                </c-form.error>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          <c-button type="submit"
+                    bg="primary"
+                    hover="none"
+                    class="w-full mt-2 text-center font-medium justify-center">
+            {% trans "Login" %}
+          </c-button>
+        </form>
+
+        {% if signup_url %}
+          <div class="border-t border-md-outline-variant pt-4 text-center text-sm text-md-on-surface-variant">
+            <div class="flex flex-col">
+              <p>
+                {% trans "Don't have an account?" %}
+              </p>
+              <a href="{{ signup_url }}"
+                class="font-medium text-md-primary hover:underline">
+                {% trans "Register now!" %}
+              </a>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </main>
+  </div>
+{% endblock content %}

@@ -14,7 +14,7 @@
       <div class="flex flex-col items-end">
         <span class="hidden md:block font-bold">{{ user.email }}</span>
         <span class="hidden md:block text-sm -mt-1">
-          {% if ui.role %} {{ ui.role }} {% else %} Member {% endif %}
+          {% if ui.user_role %} {{ ui.user_role }} {% else %} User {% endif %}
         </span>
       </div>
       <img src="{% static "images/profile_picture.png" %}"

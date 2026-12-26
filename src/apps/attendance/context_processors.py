@@ -30,6 +30,9 @@ class AttendanceLazyUi(main_schemas.BaseLazyUi):
             ),
         ]
 
+    def get_user_role(self) -> str:
+        return super().get_user_role()
+
 
 def ui_context(request: HttpRequest) -> dict[str, main_schemas.BaseLazyUi]:
     match = request.resolver_match

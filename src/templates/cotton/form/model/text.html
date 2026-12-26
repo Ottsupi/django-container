@@ -1,33 +1,47 @@
 {# djlint:off H026 #}
 <c-vars
   :model=""
+  type=""
   label=""
   initialValue=""
   placeholder=""
+  help_text=""
+  :show_help_text="False"
   class=""
 />
 
-<c-form.text
+<div class="w-full flex flex-col gap-1">
+  <c-form.text
+    :attrs="attrs"
+    type="{{ type|default:model.field.widget.input_type|default:'text' }}"
     id="{{ model.id_for_label }}"
     name="{{ model.html_name }}"
-    initialValue="{{ initialValue|default:model.value|default:'' }}"
-    label="{{ label }}"
-    placeholder="{{ placeholder }}"
+    initialValue="{{ initialValue|default:model.value|default_if_none:'' }}"
+    label="{{ label|default:model.label }}"
+    placeholder="{{ placeholder|default:model.field.widget.attrs.placeholder|default:'' }}"
     class="{{ class }}"
   >
+    {% if icon %}
+      <c-slot name="icon">
+        {{ icon }}
+      </c-slot>
+    {% endif %}
+    {% if model.errors %}
+      <c-slot name="error">
+        {% for error in model.errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </c-slot>
+    {% endif %}
+  </c-form.text>
 
-  {% if icon %}
-    <c-slot name="icon">
-      {{ icon }}
-    </c-slot>
+  {% if help_text %}
+    <div class="text-xs text-md-on-surface-variant [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-0.5">
+      {{ help_text }}
+    </div>
+  {% elif show_help_text and model.help_text %}
+    <div class="text-xs text-md-on-surface-variant [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-0.5">
+      {{ model.help_text|safe }}
+    </div>
   {% endif %}
-
-  {% if model.errors %}
-    <c-slot name="error">
-      {% for error in model.errors %}
-        <p>{{ error }}</p>
-      {% endfor %}
-    </c-slot>
-  {% endif %}
-
-</c-form.text>
+</div>

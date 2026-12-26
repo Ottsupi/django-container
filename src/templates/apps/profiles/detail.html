@@ -1,0 +1,65 @@
+{% extends "layouts/header/index.html" %}
+{% block page_title %}
+  {{ profile.display_name|default:profile.get_full_name_or_none|default:profile.username }} | Profile
+{% endblock page_title %}
+{% block content %}
+  <main class="grow w-full max-w-md mx-auto px-3 flex flex-col">
+    <div class="my-8"></div>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-row items-center gap-4">
+        <div class="size-16 rounded-full bg-md-surface-container border border-md-outline-variant flex items-center justify-center shrink-0 text-md-on-surface-variant">
+          <c-icon.user class="size-8" />
+        </div>
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <h1 class="text-2xl font-bold truncate">
+            {{ profile.display_name|default:profile.get_full_name_or_none|default:profile.username }}
+          </h1>
+          <p class="text-md-on-surface-variant truncate">@{{ profile.username }}</p>
+        </div>
+      </div>
+      {% if profile.is_complete %}
+        <c-badge color="primary" hover="none" rounded="full" class="w-fit whitespace-nowrap shrink-0">
+          Complete
+        </c-badge>
+      {% else %}
+        <c-badge color="error" hover="none" rounded="full" class="w-fit whitespace-nowrap shrink-0">
+          Incomplete
+        </c-badge>
+      {% endif %}
+    </div>
+
+    <div class="my-6"></div>
+
+    <section class="bg-md-surface-container border border-md-outline-variant rounded-lg p-5 flex flex-col gap-4">
+      <h2 class="text-lg font-semibold">Profile Details</h2>
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-1">
+          <dt class="text-sm text-md-on-surface-variant">Username</dt>
+          <dd class="font-medium">{{ profile.username }}</dd>
+        </div>
+        <div class="flex flex-col gap-1">
+          <dt class="text-sm text-md-on-surface-variant">Display Name</dt>
+          <dd class="font-medium">{{ profile.display_name|default:"—" }}</dd>
+        </div>
+        <div class="flex flex-col gap-1">
+          <dt class="text-sm text-md-on-surface-variant">First Name</dt>
+          <dd class="font-medium">{{ profile.first_name|default:"—" }}</dd>
+        </div>
+        <div class="flex flex-col gap-1">
+          <dt class="text-sm text-md-on-surface-variant">Last Name</dt>
+          <dd class="font-medium">{{ profile.last_name|default:"—" }}</dd>
+        </div>
+        <div class="flex flex-col gap-1 sm:col-span-2">
+          <dt class="text-sm text-md-on-surface-variant">Date of Birth</dt>
+          <dd class="font-medium">{{ profile.date_of_birth|date:"F j, Y"|default:"—" }}</dd>
+        </div>
+        <div class="flex flex-col gap-1 sm:col-span-2">
+          <dt class="text-sm text-md-on-surface-variant">Bio</dt>
+          <dd class="font-medium whitespace-pre-line">{{ profile.bio|default:"—" }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="my-8"></div>
+  </main>
+{% endblock content %}

@@ -48,7 +48,7 @@
 {# Each dictionary should be on its own line to make sure whitespace is rendered between them. #}
 <span {{ attrs }}
         type="{{ type }}"
-        class="flex flex-row items-center hover:cursor-pointer transition-colors
+        class="flex flex-row items-center select-none transition-colors
               {{ colors|get_item:color }}
               {{ hovers|get_item:hover }}
               {{ rounded_sizes|get_item:rounded }}

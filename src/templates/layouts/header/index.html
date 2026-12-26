@@ -18,22 +18,12 @@
           </a>
           <div class="hidden lg:flex border-s-2 border-md-outline-variant h-10 ms-4 me-2 transition-colors"></div>
           <nav class="hidden lg:flex flex-row gap-1">
-            <c-button href="{% url "attendance:index" %}"  hover="primary">
-              <c-icon.dashboard />
-              Dashboard
-            </c-button>
-            <c-button hover="primary">
-              <c-icon.home />
-              Org Unit
-            </c-button>
-            <c-button hover="primary">
-              <c-icon.session />
-              Sessions
-            </c-button>
-            <c-button hover="primary">
-              <c-icon.users />
-              Members
-            </c-button>
+            {% for item in ui.nav %}
+              <c-button href="{% safe_url item.url %}" hover="primary">
+                <c-component is="icon.{{ item.icon }}" />
+                  {{ item.label }}
+              </c-button>
+            {% endfor %}
           </nav>
         </div>
         {% if user.is_authenticated %}

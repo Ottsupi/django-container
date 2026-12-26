@@ -18,7 +18,7 @@
     name="{{ model.html_name }}"
     initialValue="{{ initialValue|default:model.value|default_if_none:'' }}"
     label="{{ label|default:model.label }}"
-    placeholder="{{ placeholder|default:model.field.widget.attrs.placeholder|default:'' }}"
+    placeholder="{% if placeholder %}{{ placeholder }}{% else %}{{ model.field.widget.attrs.placeholder|default:'' }}{% endif %}"
     class="{{ class }}"
   >
     {% if icon %}

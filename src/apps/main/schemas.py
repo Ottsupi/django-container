@@ -34,3 +34,13 @@ class BaseLazyUi:
     @cached_property
     def user_role(self) -> str:
         return self.get_user_role()
+
+    def get_base_template(self) -> str:
+        user = self._request.user
+        if getattr(user, "is_staff", False):
+            return "base/admin_sidebar.html"
+        return "base/blank.html"
+
+    @cached_property
+    def base_template(self) -> str:
+        return self.get_base_template()

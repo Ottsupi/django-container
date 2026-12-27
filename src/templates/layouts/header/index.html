@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends ui.base_template %}
 {% load static %}
 {% block page_title %}
   {{ block.super }}
@@ -12,11 +12,13 @@
             <c-icon.left-panel />
           </c-button>
           <div class="block lg:hidden border-s border-md-outline-variant h-10 mx-1 transition-colors"></div>
-          <a href="{% url "main:index" %}" class="flex flex-row items-center">
-            <c-logo />
-            <c-logo-label class="hidden md:block" />
-          </a>
-          <div class="hidden lg:flex border-s-2 border-md-outline-variant h-10 ms-4 me-2 transition-colors"></div>
+          {% if not user.is_staff %}
+            <a href="{% url "main:index" %}" class="flex flex-row items-center">
+              <c-logo />
+              <c-logo-label class="hidden md:block" />
+            </a>
+            <div class="hidden lg:flex border-s-2 border-md-outline-variant h-10 ms-4 me-2 transition-colors"></div>
+          {% endif %}
           <nav class="hidden lg:flex flex-row gap-1">
             {% for item in ui.nav %}
               <c-button href="{% safe_url item.url %}" hover="primary">

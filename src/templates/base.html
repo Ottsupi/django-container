@@ -20,22 +20,24 @@
             src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.5/dist/cdn.min.js"></script>
   </head>
   <body class="min-h-screen flex flex-col">
-    {% block layout %}
-      <div class="h-screen flex flex-col items-center justify-center p-5">
-        <h1 class="text-5xl text-center mb-4">
-          This is template <code class="text-md-secondary">base.html</code>
-        </h1>
-        <h2 class="text-4xl text-center">
-          Missing block
-          <code class="text-md-error">
-            {# djlint:off #}
-            {% verbatim %}
-              {%&nbsp;layout&nbsp;%}
-            {% endverbatim %}
-            {# djlint:on #}
-          </code>
-        </h2>
-      </div>
-    {% endblock layout %}
+    {% block body %}
+      {% block layout %}
+        <div class="h-screen flex flex-col items-center justify-center p-5">
+          <h1 class="text-5xl text-center mb-4">
+            This is template <code class="text-md-secondary">base.html</code>
+          </h1>
+          <h2 class="text-4xl text-center">
+            Missing block
+            <code class="text-md-error">
+              {# djlint:off #}
+              {% verbatim %}
+                {%&nbsp;layout&nbsp;%}
+              {% endverbatim %}
+              {# djlint:on #}
+            </code>
+          </h2>
+        </div>
+      {% endblock layout %}
+    {% endblock body %}
   </body>
 </html>

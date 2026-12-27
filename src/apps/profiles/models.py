@@ -69,3 +69,10 @@ class Profile(BaseModel):
             part for part in (self.first_name.strip(), self.last_name.strip()) if part
         ]
         return " ".join(parts) if parts else None
+
+    def get_default_name(self) -> str:
+        if display_name := self.display_name.strip():
+            return display_name
+        if full_name := self.get_full_name_or_none():
+            return full_name
+        return self.username

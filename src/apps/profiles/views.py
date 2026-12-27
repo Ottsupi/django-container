@@ -3,7 +3,7 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.urls.base import reverse_lazy
-from django.views.generic import CreateView, DetailView, RedirectView
+from django.views.generic import CreateView, RedirectView
 
 from .forms import ProfileSetupForm
 from .models import Profile

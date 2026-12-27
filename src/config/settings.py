@@ -92,6 +92,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "apps.profiles.context_processors.user_profile",
                 "apps.main.context_processors.ui_context",
                 "apps.attendance.context_processors.ui_context",
             ],

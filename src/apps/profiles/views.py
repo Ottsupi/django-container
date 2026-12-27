@@ -1,4 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.urls.base import reverse_lazy
 from django.views.generic import CreateView, DetailView, RedirectView
@@ -34,3 +36,13 @@ class ProfileDetailView(DetailView):
     context_object_name = "profile"
     slug_field = "username"
     slug_url_kwarg = "username"
+
+
+def detail(request: HttpRequest, username: str) -> HttpResponse:
+    profile: Profile = get_object_or_404(Profile, username=username)
+    is_owner = request.user.is_authenticated and profile.user == request.user
+    context = {
+        "profile": profile,
+        "is_owner": is_owner,
+    }
+    return render(request, "apps/profiles/detail.html", context)

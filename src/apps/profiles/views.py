@@ -30,14 +30,6 @@ class MyProfileRedirectView(LoginRequiredMixin, RedirectView):
             return reverse("profiles:setup_form")
 
 
-class ProfileDetailView(DetailView):
-    model = Profile
-    template_name = "apps/profiles/detail.html"
-    context_object_name = "profile"
-    slug_field = "username"
-    slug_url_kwarg = "username"
-
-
 def detail(request: HttpRequest, username: str) -> HttpResponse:
     profile: Profile = get_object_or_404(Profile, username=username)
     is_owner = request.user.is_authenticated and profile.user == request.user

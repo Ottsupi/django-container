@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block page_title %}
+  {{ block.super }}
+{% endblock page_title %}
+{% block body %}
+  <div x-data="{ collapsed: false, mobileOpen: false }"
+       @keydown.escape.window="mobileOpen = false"
+       class="min-h-screen flex flex-row">
+    <aside x-bind:class="{
+             'w-20': collapsed,
+             'w-64': !collapsed,
+             'flex fixed inset-y-0 left-0 z-50': mobileOpen,
+             'hidden xl:flex xl:sticky xl:top-0': !mobileOpen,
+           }"
+           class="hidden xl:flex xl:sticky xl:top-0 w-64 h-dvh shrink-0 flex-col p-2 gap-3 bg-md-surface-container shadow xl:shadow-none overflow-hidden transition-[width,background-color,color,border-color] ease-out duration-150">
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-row items-center min-w-0 h-12">
+          <c-logo class="shrink-0" />
+          <span x-show="!collapsed" x-cloak class="whitespace-nowrap">
+            <c-logo-label />
+          </span>
+        </div>
+        <div class="w-full border-b border-md-outline-variant transition-colors"></div>
+      </div>
+      <nav class="flex flex-col gap-2 flex-1" aria-label="Admin navigation">
+        <c-button href="#"
+                  hover="primary"
+                  title="Dashboard"
+                  x-bind:class="collapsed ? 'justify-center' : ''">
+          <c-icon.dashboard class="shrink-0" />
+          <span x-show="!collapsed"
+                x-cloak
+                class="whitespace-nowrap">Dashboard</span>
+        </c-button>
+        <c-button href="#"
+                  hover="primary"
+                  title="Users"
+                  x-bind:class="collapsed ? 'justify-center' : ''">
+          <c-icon.users class="shrink-0" />
+          <span x-show="!collapsed"
+                x-cloak
+                class="whitespace-nowrap">Users</span>
+        </c-button>
+        <c-button href="#"
+                  hover="primary"
+                  title="Sessions"
+                  x-bind:class="collapsed ? 'justify-center' : ''">
+          <c-icon.session class="shrink-0" />
+          <span x-show="!collapsed"
+                x-cloak
+                class="whitespace-nowrap">Sessions</span>
+        </c-button>
+        <c-button href="#"
+                  hover="primary"
+                  title="Services"
+                  x-bind:class="collapsed ? 'justify-center' : ''">
+          <c-icon.wrench class="shrink-0" />
+          <span x-show="!collapsed"
+                x-cloak
+                class="whitespace-nowrap">Services</span>
+        </c-button>
+        <c-button href="#"
+                  hover="primary"
+                  title="Reports"
+                  x-bind:class="collapsed ? 'justify-center' : ''">
+          <c-icon.chart class="shrink-0" />
+          <span x-show="!collapsed"
+                x-cloak
+                class="whitespace-nowrap">Reports</span>
+        </c-button>
+        <div class="w-full border-b border-md-outline-variant my-1 transition-colors"></div>
+        <c-button href="#"
+                  hover="primary"
+                  title="Settings"
+                  x-bind:class="collapsed ? 'justify-center' : ''">
+          <c-icon.settings class="shrink-0" />
+          <span x-show="!collapsed"
+                x-cloak
+                class="whitespace-nowrap">Settings</span>
+        </c-button>
+      </nav>
+      <div class="w-full border-b border-md-outline-variant transition-colors"></div>
+      <div class="flex flex-row items-center justify-end xl:hidden">
+        <c-button type="button"
+                  icon
+                  hover="primary"
+                  @click="mobileOpen = false"
+                  title="Close sidebar"
+                  aria-label="Close admin navigation">
+          <c-icon.x class="shrink-0" />
+        </c-button>
+      </div>
+      <div class="hidden xl:flex flex-row items-center"
+           x-bind:class="collapsed ? 'justify-center' : 'justify-end'">
+        <c-button type="button"
+                  icon
+                  hover="primary"
+                  @click="collapsed = !collapsed"
+                  title="Toggle sidebar"
+                  aria-label="Toggle sidebar"
+                  x-bind:aria-expanded="(!collapsed).toString()">
+          <c-icon.left-panel class="shrink-0 transition-transform duration-150"
+                             x-bind:class="collapsed ? '' : 'rotate-180'" />
+        </c-button>
+      </div>
+    </aside>
+    <div class="fixed bottom-4 left-4 z-30 xl:hidden">
+      <c-button type="button"
+                icon
+                bg="primary"
+                hover="none"
+                class="border shadow-lg"
+                @click="collapsed = false; mobileOpen = true"
+                title="Open menu"
+                aria-label="Open admin navigation"
+                x-bind:aria-expanded="mobileOpen.toString()">
+        <c-icon.left-panel class="shrink-0" />
+      </c-button>
+    </div>
+    <div x-show="mobileOpen"
+         x-cloak
+         @click="mobileOpen = false"
+         x-transition.opacity
+         class="fixed inset-0 z-40 bg-md-shadow/10 backdrop-blur xl:hidden"></div>
+    <div class="flex-1 min-w-0 flex flex-col">
+      {% block layout %}
+        {% block content %}
+          <div class="h-screen flex flex-col items-center justify-center p-5">
+            <h1 class="text-5xl text-center mb-4">
+              This is template <code class="text-md-secondary">layouts/admin_sidebar.html</code>
+            </h1>
+            <h2 class="text-4xl text-center">
+              Missing block
+              <code class="text-md-error">
+                {# djlint:off #}
+                {% verbatim %}
+                  {%&nbsp;content&nbsp;%}
+                {% endverbatim %}
+                {# djlint:on #}
+              </code>
+            </h2>
+          </div>
+        {% endblock content %}
+      {% endblock layout %}
+    </div>
+  </div>
+{% endblock body %}
